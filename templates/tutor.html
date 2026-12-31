@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ t.user.name }}</h1><p>{{ t.bio }}<br>{{ t.experience }}<br>{{ t.level }}, {{ 'Free' if t.fee==0 else 'Rs ' ~ t.fee }}, rating {{ t.rating or 'new' }}</p>
+<form method="post" class="card p-3">{{ token() }}<select class="form-select mb-2" name="subject">{% for x in t.subjects %}<option value="{{ x.id }}">{{ x.subject.name }}</option>{% endfor %}</select><select class="form-select mb-2" name="slot" required>{% for s in t.slots if s.free %}<option value="{{ s.id }}">{{ s.start.strftime('%d %b %Y, %I:%M %p') }}</option>{% endfor %}</select><input class="form-control mb-2" name="topic" placeholder="What do you want to learn?" required><button class="btn btn-primary">Send booking request</button></form>
+<h2 class="h4 mt-4">Reviews</h2>{% for r in t.reviews %}<div class="card p-2 mb-2">{{ r.rating }}/5 {{ r.comment }}</div>{% else %}<p>No reviews yet.</p>{% endfor %}
+{% endblock %}

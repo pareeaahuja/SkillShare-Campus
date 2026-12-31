@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><h1>Learn from the student who already gets it.</h1><p class="my-4">Find a tutor at your university, book a session, and share what you know in return.</p><a class="btn btn-primary btn-lg" href="{{ '/tutors' if current_user.is_authenticated else '/register' }}">Get started</a></section>
+<h2 class="mt-5">How it works</h2><ol class="steps fs-5"><li>Search for a tutor by subject.</li><li>Pick a free time slot and send a booking request.</li><li>Attend the session, then leave a rating.</li></ol>
+<h2 class="mt-4">Subjects</h2>{% for s in subjects %}<span class="badge text-bg-light border fs-6 m-1">{{ s.name }}</span>{% endfor %}
+{% endblock %}

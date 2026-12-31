@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h1>Teach</h1>{% if t %}<p>Application status: <b>{{ t.status }}</b></p>{% endif %}
+<form method="post" class="card p-3">{{ token() }}<textarea class="form-control mb-2" name="bio" placeholder="About you" required>{{ t.bio if t }}</textarea><input class="form-control mb-2" name="experience" placeholder="Experience" value="{{ t.experience if t }}">
+<select class="form-select mb-2" name="level">{% for l in ['Intermediate','Advanced','Expert'] %}<option {{ 'selected' if t and t.level==l }}>{{ l }}</option>{% endfor %}</select><input class="form-control mb-2" type="number" min="0" name="fee" placeholder="Fee in Rs (0 = free)" value="{{ t.fee if t else 0 }}">
+<div class="mb-2">{% for s in subjects %}<label class="me-3"><input type="checkbox" name="subjects" value="{{ s.id }}" {{ 'checked' if t and s.id in t.subjects|map(attribute='subject_id') }}> {{ s.name }}</label>{% endfor %}</div><button class="btn btn-primary">{{ 'Update' if t else 'Apply as tutor' }}</button></form>
+{% if t and t.status=='approved' %}<h2 class="h4 mt-4">Free time slots (1 hour)</h2><form method="post" class="d-flex gap-2 mb-2">{{ token() }}<input class="form-control" type="datetime-local" name="start" required><button class="btn btn-primary">Add slot</button></form>{% for s in t.slots %}<div>{{ s.start.strftime('%d %b %Y, %I:%M %p') }} ({{ 'free' if s.free else 'booked or past' }})</div>{% endfor %}{% endif %}
+{% endblock %}

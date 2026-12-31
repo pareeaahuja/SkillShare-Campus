@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}
+<h1>Notifications</h1>{% for n in items %}<div class="card p-3 mb-2 {{ 'border-primary' if not n.is_read }}">{{ n.message }}</div>{% else %}<p>Nothing yet.</p>{% endfor %}
+{% endblock %}

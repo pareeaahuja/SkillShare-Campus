@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+{% macro act(b, a) %}<form method="post" action="/booking/{{ b.id }}/{{ a }}" class="d-inline">{{ token() }}<button class="btn btn-sm btn-primary">{{ a|capitalize }}</button></form>{% endmacro %}
+<h1>Tutor Dashboard</h1><p>Hello, {{ current_user.name }}. Rating: {{ t.rating or 'new' }}</p>
+<p><a class="btn btn-primary" href="/tutor">Manage profile and time slots</a> <a class="ms-2" href="/dashboard?view=student">My bookings as a student</a></p>
+<h2 class="h4 mt-4">Requests and sessions</h2>{% for b in asked %}<div class="card p-3 mb-2"><b>{{ b.learner.name }}: {{ b.ts.subject.name }}</b>{{ b.slot.start.strftime('%d %b %Y, %I:%M %p') }}: {{ b.topic }} <span>Status: {{ b.status }}</span><div>{% if b.status=='pending' %}{{ act(b,'accept') }} {{ act(b,'reject') }}{% elif b.status=='accepted' and now >= b.slot.end %}{{ act(b,'complete') }}{% endif %}</div></div>{% else %}<p>No requests yet.</p>{% endfor %}
+<h2 class="h4 mt-4">My reviews</h2>{% for r in t.reviews %}<div class="card p-2 mb-2">{{ r.rating }}/5 {{ r.comment }}</div>{% else %}<p>No reviews yet.</p>{% endfor %}
+{% endblock %}
