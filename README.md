@@ -5,11 +5,11 @@ A peer tutoring website where university students find tutors, book sessions and
 ## Features
 
 **Students**
-- Register and log in (optionally limited to a university email domain)
+- Register and log in 
 - Search tutors by subject, department, rating and price (free or paid)
-- Book one-hour sessions from a tutor's free slots
+- Book  sessions from a tutor's free slots
 - Cancel pending bookings, or accepted ones at least 24 hours before the session
-- Rate and review completed sessions
+- Rate and review completed sessions (working feature in future implementation) 
 - Receive in-app notifications
 
 **Tutors**
@@ -62,7 +62,7 @@ Settings are read from `.env`:
 |---|---|
 | `SECRET_KEY` | Signs login sessions (generated automatically) |
 | `DATABASE_URL` | Database connection (default: `sqlite:///skillshare.db`) |
-| `UNIVERSITY_DOMAIN` | Optional. Only allow sign-ups with this email domain |
+
 
 Admin accounts are defined in `admin_config.py`.
 
